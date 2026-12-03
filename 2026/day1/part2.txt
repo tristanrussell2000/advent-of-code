@@ -1,1 +1,1 @@
-File.read!(Path.join(File.cwd!(), "input.txt")) |> String.trim() |> String.split("\n") |> Enum.map(fn x -> String.to_integer(x) end) |> Enum.frequencies() |> Enum.sort_by(&elem(&1, 1), :asc) |> Enum.take(3) |> Enum.map(&elem(&1, 0)) |> Enum.product()
+"input.txt" |> File.read!() |> String.split() |> Enum.frequencies_by(&String.to_integer/1) |> Enum.sort_by(&elem(&1, 1), :asc) |> Enum.take(3) |> Enum.map(&elem(&1, 0)) |> Enum.product()
