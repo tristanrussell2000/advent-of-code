@@ -1,7 +1,7 @@
 frequencies = (File.read!("input.txt") |> String.trim() |> String.graphemes() |> Enum.frequencies())
 pattern = String.graphemes("roygbv")
 ordered = String.graphemes("rvbgyo")
-Enum.reduce(ordered, 0, fn target, pos ->
+IO.puts Enum.reduce(ordered, 0, fn target, pos ->
     freq = Map.get(frequencies, target, 0)
     if freq == 0 do
         pos
