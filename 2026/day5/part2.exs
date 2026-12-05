@@ -37,7 +37,6 @@ defmodule Day5 do
     |> String.split()
     |> Enum.map(fn str -> String.replace(str, ~r/[\[\]]/, "") end)
     |> find(0)
-    |> Enum.uniq()
     |> Enum.sum()
   end
 end
