@@ -54,6 +54,13 @@ defmodule Day6 do
       end)
     end)
 
+    # disclaimer, much of the code written after this point (including non bfs functions called)
+    # was written with a little LLM help, but only after getting the correct answer already
+    # this code represents what I essentially did by hand / in a repl / with wolfram alpha
+    # I find the corners, find two adjacent corners, calculated the distance to each point
+    # from each of the two corners. Then listed out the relative coordinates to the real ones, and
+    # figured out the transforms. But this represents an algorithm to actually do this in code and not rely on intuition
+
     {corner_a, corner_b, w} = adjacent_corners(graph)
 
     [distances1, distances2] =
@@ -65,7 +72,6 @@ defmodule Day6 do
 
     known = [{47, 30}, {29, 59}, {56, 35}]
 
-    #This isn't the real answer, this was numbers informing a system of equations to solve the answer, which I haven't put into this code yet
     relative = Enum.zip(distances1, distances2)
     |> Enum.map(fn {da, db} ->
       {div(da + db - w, 2), div(da - db + w, 2)}
