@@ -13,6 +13,32 @@ defmodule Day6 do
     end
   end
 
+  def orient({y, x}, swap, sy, sx) do
+    {y, x} = if swap, do: {x, y}, else: {y, x}
+    {sy * y, sx * x}
+  end
+
+  def find_corners(graph) do
+    graph
+    |> Enum.filter(fn {_, neighbours} ->
+      MapSet.size(neighbours) == 2
+    end)
+    |> Enum.map(fn {id, _} -> id end)
+  end
+
+  def adjacent_corners(graph) do
+    [a | others] = find_corners(graph)
+
+    {b, w} = others
+    |> Enum.map(fn corner ->
+      # map corner to distance from first corner
+      {corner, bfs(MapSet.new(), graph, [a], [], 0, corner)}
+    end)
+    |> Enum.min_by(fn {_, distance} -> distance end) # find minimum distance( should be two, finds first one, is adjacent to first corner)
+
+    {a, b, w}
+  end
+
   def part2 do
     graph = "input.txt"
     |> File.read!()
@@ -28,15 +54,46 @@ defmodule Day6 do
       end)
     end)
 
+    {corner_a, corner_b, w} = adjacent_corners(graph)
+
     [distances1, distances2] =
-    ["431", "1491"]
+    [corner_a, corner_b]
     |> Enum.map(fn corner ->
       ["1", "2", "3", "2026"]
       |> Enum.map(fn dest -> bfs(MapSet.new(), graph, [corner], [], 0, dest)  end)
     end)
 
-    #This isn't the real answer, this was numbers informing a system of equations to solve the answer, which I haven't put into this code yet
+    known = [{47, 30}, {29, 59}, {56, 35}]
 
+    #This isn't the real answer, this was numbers informing a system of equations to solve the answer, which I haven't put into this code yet
+    relative = Enum.zip(distances1, distances2)
+    |> Enum.map(fn {da, db} ->
+      {div(da + db - w, 2), div(da - db + w, 2)}
+    end)
+
+    orientations = for swap <- [false, true],
+                       sy <- [1, -1],
+                       sx <- [1, -1] do
+      Enum.map(relative, fn coord ->
+        orient(coord, swap, sy, sx)
+      end)
+    end
+
+    Enum.find_value(orientations, fn coords ->
+      [{y, x} | _] = coords
+      [{ky, kx} | _] = known
+
+      dy = ky - y
+      dx = kx - x
+
+      translated = Enum.map(coords, fn {y, x} ->
+        {y + dy, x + dx}
+      end)
+
+      if Enum.take(translated, 3) == known do
+        List.last(translated)
+      end
+    end)
   end
 end
 
