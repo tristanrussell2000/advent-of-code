@@ -93,6 +93,7 @@ defmodule Day3 do
     end
   end
 
+  # Benchmark code I had an llm write
   def part2_timed do
     coords = parse_grid()
     IO.puts("Total '#' points: #{length(coords)}")
