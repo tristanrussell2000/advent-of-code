@@ -89,6 +89,7 @@ defmodule Day4 do
   end
 end
 
+# Benchmark code I had an llm write
 defmodule Benchmark do
   # Pass a zero-argument solution function and optionally a repeat count.
   # The solution should return its answer; printing happens outside the timer.
