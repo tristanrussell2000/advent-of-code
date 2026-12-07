@@ -28,16 +28,13 @@ defmodule Day7 do
         _ -> case String.split(line, " is between ") do
           [_, deps] -> {key, {String.split(deps, " and "), "between"}}
           _ ->
-            IO.inspect(rest)
             {key, {[], String.split(Enum.at(rest, 2), ",") |> Enum.map(&String.to_integer(&1))}}
         end
       end
     end)
     |> Map.new()
-    IO.inspect(dependencies)
-    ordering = dfs(dependencies, MapSet.new(), ["SHOVEL"], [])
 
-    ordering
+    dfs(dependencies, MapSet.new(), ["SHOVEL"], [])
     |> Enum.reduce(dependencies, fn key, dependencies ->
       case Map.get(dependencies, key) do
         {[], [_, _]} -> dependencies
